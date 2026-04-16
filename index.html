@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA · Fashion Accessories</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-primary:    #d4af37;
+    --gold-light:      #e6c965;
+    --gold-dark:       #b8941f;
+    --forest:          #1a3a2a;
+    --forest-light:    #2d5a47;
+    --forest-pale:     #3a7061;
+    --cream:           #faf8f3;
+    --ivory:           #f5f1e8;
+    --dark-text:       #0f0f0f;
+    --gold-glow:       rgba(212,175,55,0.25);
+    --forest-glow:     rgba(26,58,42,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    min-height: 100%;
+    font-family: 'Lora', serif;
+    background: var(--forest);
+    color: var(--dark-text);
+    overflow-x: hidden;
+  }
+
+  /* ── LUXURY NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='2' /%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── GRADIENT MESH BACKGROUND ── */
+  .bg-mesh {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse at 10% 30%, rgba(212,175,55,0.12) 0%, transparent 40%),
+      radial-gradient(ellipse at 90% 70%, rgba(212,175,55,0.08) 0%, transparent 35%),
+      radial-gradient(ellipse at 50% 50%, rgba(58,112,97,0.06) 0%, transparent 60%),
+      var(--forest);
+    animation: mesh-breathe 20s ease-in-out infinite;
+  }
+
+  @keyframes mesh-breathe {
+    0%, 100% { filter: brightness(1) saturate(1); }
+    50%       { filter: brightness(1.05) saturate(1.08); }
+  }
+
+  /* ── FLOATING LUXURY ELEMENTS ── */
+  .floating-items {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .float-item {
+    position: absolute;
+    font-size: var(--sz, 2.5rem);
+    opacity: var(--op, 0.05);
+    animation: drift var(--dur, 22s) ease-in-out infinite;
+    animation-delay: var(--del, 0s);
+    filter: saturate(0.4) brightness(1.2);
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0,0) rotate(var(--r0,0deg)) scale(1); }
+    33%       { transform: translate(var(--x1,20px), var(--y1,-25px)) rotate(var(--r1,15deg)) scale(1.08); }
+    66%       { transform: translate(var(--x2,-15px), var(--y2,15px)) rotate(var(--r2,-10deg)) scale(0.95); }
+  }
+
+  /* ── CONTAINER ── */
+  .container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 24px 80px;
+  }
+
+  /* ── LOGO SECTION ── */
+  .logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 12px;
+    animation: entrance-fade 1.2s cubic-bezier(.25,.46,.45,.94) both;
+  }
+
+  @keyframes entrance-fade {
+    from { opacity: 0; transform: scale(0.85) translateY(30px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .logo-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 8px;
+  }
+
+  /* Rotating luxury rings */
+  .luxury-ring {
+    position: absolute;
+    inset: -22px;
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 50%;
+    animation: rotate-luxury 35s linear infinite;
+    opacity: 0.6;
+  }
+
+  .luxury-ring:nth-child(2) {
+    inset: -35px;
+    border-width: 1px;
+    animation: rotate-luxury 50s linear infinite reverse;
+    opacity: 0.4;
+  }
+
+  .luxury-ring::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--gold-primary);
+    border-radius: 50%;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px var(--gold-primary);
+  }
+
+  @keyframes rotate-luxury {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .logo-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--gold-primary);
+    box-shadow:
+      0 0 0 8px rgba(212,175,55,0.2),
+      0 20px 50px rgba(0,0,0,0.4),
+      inset 0 0 30px rgba(26,58,42,0.3);
+    display: block;
+    position: relative;
+    z-index: 3;
+    background: linear-gradient(135deg, var(--gold-light), var(--forest-light));
+  }
+
+  .logo-fallback {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px solid var(--gold-primary);
+    box-shadow: 0 0 0 8px rgba(212,175,55,0.2), 0 20px 50px rgba(0,0,0,0.4);
+    background: linear-gradient(135deg, var(--gold-light), var(--forest-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    z-index: 3;
+  }
+
+  .logo-aura {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.3) 0%, transparent 70%);
+    animation: aura-pulse 4s ease-in-out infinite;
+    z-index: 2;
+  }
+
+  @keyframes aura-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50%       { transform: scale(1.25); opacity: 1; }
+  }
+
+  /* ── BRAND NAME ── */
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-align: center;
+    margin-top: 32px;
+    color: var(--gold-primary);
+    text-shadow: 
+      0 2px 20px rgba(212,175,55,0.3),
+      0 0 40px rgba(212,175,55,0.15);
+    animation: title-reveal 1s ease-out both;
+    animation-delay: 0.3s;
+    line-height: 1;
+  }
+
+  @keyframes title-reveal {
+    from { opacity: 0; transform: translateY(20px) scaleY(0.95); }
+    to   { opacity: 1; transform: translateY(0) scaleY(1); }
+  }
+
+  .subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(0.8rem, 2.5vw, 1.05rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--gold-light);
+    margin-top: 6px;
+    text-align: center;
+    animation: title-reveal 1s ease-out both;
+    animation-delay: 0.5s;
+  }
+
+  /* ── DIVIDER ── */
+  .luxury-divider {
+    width: 100%;
+    max-width: 360px;
+    margin: 32px auto;
+    position: relative;
+    animation: title-reveal 1s ease-out both;
+    animation-delay: 0.7s;
+  }
+
+  .divider-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
+    position: relative;
+  }
+
+  .divider-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--gold-primary);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px var(--gold-primary);
+    animation: pulse-dot 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50%       { transform: translate(-50%, -50%) scale(1.3); opacity: 0.6; }
+  }
+
+  /* ── PRODUCT TAGS ── */
+  .products-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    max-width: 420px;
+    margin-bottom: 32px;
+    animation: title-reveal 1s ease-out both;
+    animation-delay: 0.85s;
+  }
+
+  .product-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 50px;
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.2);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+    transition: all 0.35s ease;
+  }
+
+  .product-tag:hover {
+    background: rgba(212,175,55,0.15);
+    border-color: var(--gold-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px var(--gold-glow);
+  }
+
+  .product-tag span { font-size: 0.9rem; }
+
+  /* ── SOCIAL CARDS ── */
+  .socials-wrap {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .social-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 26px;
+    text-decoration: none;
+    color: var(--dark-text);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid var(--card-border, rgba(212,175,55,0.15));
+    background: var(--card-bg, rgba(245,241,232,0.6));
+    backdrop-filter: blur(20px);
+    transition: transform 0.4s cubic-bezier(.34,1.56,.64,1),
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+    animation: card-appear 0.8s cubic-bezier(.34,1.56,.64,1) both;
+    cursor: pointer;
+  }
+
+  .social-card:nth-child(1) { animation-delay: 1.0s; }
+  .social-card:nth-child(2) { animation-delay: 1.18s; }
+  .social-card:nth-child(3) { animation-delay: 1.36s; }
+  .social-card:nth-child(4) { animation-delay: 1.54s; }
+
+  @keyframes card-appear {
+    from { opacity: 0; transform: translateY(32px) scale(0.92); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .social-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .social-card:hover::before { left: 160%; }
+
+  .social-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--card-accent);
+    box-shadow: 0 16px 48px var(--card-shadow);
+  }
+
+  /* Card color schemes */
+  .card-fb {
+    --card-accent: #1877F2;
+    --card-shadow: rgba(24,119,242,0.15);
+    --card-bg: rgba(232,242,255,0.5);
+    --card-border: rgba(24,119,242,0.15);
+  }
+
+  .card-fb-group {
+    --card-accent: #0a66c2;
+    --card-shadow: rgba(10,102,194,0.15);
+    --card-bg: rgba(230,242,255,0.5);
+    --card-border: rgba(10,102,194,0.15);
+  }
+
+  .card-ig {
+    --card-accent: #e1306c;
+    --card-shadow: rgba(225,48,108,0.15);
+    --card-bg: rgba(255,232,242,0.5);
+    --card-border: rgba(225,48,108,0.15);
+  }
+
+  .card-tiktok {
+    --card-accent: #000000;
+    --card-shadow: rgba(0,0,0,0.15);
+    --card-bg: rgba(240,240,240,0.5);
+    --card-border: rgba(0,0,0,0.1);
+  }
+
+  .card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.35s ease;
+    background: var(--icon-bg);
+    border: 1px solid var(--icon-border);
+  }
+
+  .social-card:hover .card-icon { transform: scale(1.15) rotate(-8deg); }
+
+  .card-fb .card-icon { --icon-bg: rgba(24,119,242,0.15); --icon-border: rgba(24,119,242,0.3); }
+  .card-fb-group .card-icon { --icon-bg: rgba(10,102,194,0.15); --icon-border: rgba(10,102,194,0.3); }
+  .card-ig .card-icon { --icon-bg: rgba(225,48,108,0.12); --icon-border: rgba(225,48,108,0.3); }
+  .card-tiktok .card-icon { --icon-bg: rgba(0,0,0,0.08); --icon-border: rgba(0,0,0,0.2); }
+
+  .card-info { position: relative; z-index: 1; flex: 1; }
+
+  .card-platform {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(15,15,15,0.55);
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+
+  .card-title {
+    font-family: 'Lora', serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-bottom: 3px;
+  }
+
+  .card-handle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(15,15,15,0.5);
+    font-weight: 500;
+  }
+
+  .card-arrow {
+    position: relative;
+    z-index: 1;
+    font-size: 1.2rem;
+    color: rgba(15,15,15,0.25);
+    transition: transform 0.35s ease, color 0.35s ease;
+  }
+
+  .social-card:hover .card-arrow {
+    transform: translateX(6px);
+    color: var(--card-accent);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 56px;
+    text-align: center;
+    animation: title-reveal 1s ease-out both;
+    animation-delay: 1.7s;
+  }
+
+  .footer-jewelry {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .jewelry-item {
+    font-size: 1.1rem;
+    animation: jewelry-sway var(--sway, 3.2s) ease-in-out infinite;
+    animation-delay: var(--sway-del, 0s);
+    display: inline-block;
+  }
+
+  @keyframes jewelry-sway {
+    0%, 100% { transform: rotate(-12deg) scale(1); }
+    50%       { transform: rotate(12deg) scale(1.12); }
+  }
+
+  .footer-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: rgba(212,175,55,0.6);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .container { padding: 50px 18px 70px; }
+    .logo-img, .logo-fallback { width: 140px; height: 140px; }
+    .logo-wrap { width: 140px; height: 140px; }
+    .socials-wrap { max-width: 100%; }
+  }
+
+  @media (min-width: 768px) {
+    .socials-wrap { max-width: 480px; }
+    .social-card { padding: 22px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background mesh -->
+<div class="bg-mesh"></div>
+
+<!-- Floating luxury jewelry elements -->
+<div class="floating-items">
+  <div class="float-item" style="--sz:3.2rem;top:8%;left:5%;--dur:24s;--del:0s;--x1:25px;--y1:-28px;--x2:-18px;--y2:20px;--r0:0deg;--r1:18deg;--r2:-12deg;--op:0.06">💍</div>
+  <div class="float-item" style="--sz:2.6rem;top:15%;right:4%;--dur:20s;--del:4s;--x1:-22px;--y1:-32px;--x2:16px;--y2:24px;--r0:5deg;--r1:-16deg;--r2:10deg;--op:0.05">✨</div>
+  <div class="float-item" style="--sz:2.2rem;top:28%;left:3%;--dur:26s;--del:8s;--x1:28px;--y1:18px;--x2:-20px;--y2:-15px;--r0:-8deg;--r1:14deg;--r2:-18deg;--op:0.055">💎</div>
+  <div class="float-item" style="--sz:2.8rem;top:35%;right:6%;--dur:22s;--del:12s;--x1:-25px;--y1:-20px;--x2:18px;--y2:26px;--r0:3deg;--r1:-20deg;--r2:15deg;--op:0.05">👑</div>
+  <div class="float-item" style="--sz:1.9rem;top:55%;left:8%;--dur:28s;--del:3s;--x1:20px;--y1:28px;--x2:-16px;--y2:-18px;--r0:-5deg;--r1:16deg;--r2:-10deg;--op:0.04">💍</div>
+  <div class="float-item" style="--sz:2.4rem;top:62%;right:5%;--dur:18s;--del:11s;--x1:-18px;--y1:-24px;--x2:22px;--y2:14px;--r0:8deg;--r1:-14deg;--r2:12deg;--op:0.055">✨</div>
+  <div class="float-item" style="--sz:1.7rem;top:80%;left:30%;--dur:25s;--del:6s;--x1:16px;--y1:-22px;--x2:-20px;--y2:18px;--r0:-10deg;--r1:18deg;--r2:-8deg;--op:0.045">💎</div>
+  <div class="float-item" style="--sz:2.3rem;top:72%;right:10%;--dur:30s;--del:2s;--x1:-28px;--y1:20px;--x2:24px;--y2:-16px;--r0:6deg;--r1:-12deg;--r2:14deg;--op:0.05">👑</div>
+  <div class="float-item" style="--sz:2rem;top:45%;left:50%;--dur:27s;--del:1s;--x1:-22px;--y1:-26px;--x2:20px;--y2:22px;--r0:4deg;--r1:-8deg;--r2:16deg;--op:0.04">✨</div>
+  <div class="float-item" style="--sz:2.5rem;top:88%;left:10%;--dur:21s;--del:9s;--x1:24px;--y1:16px;--x2:-18px;--y2:-24px;--r0:-6deg;--r1:20deg;--r2:-10deg;--op:0.055">💍</div>
+</div>
+
+<div class="container">
+
+  <!-- LOGO SECTION -->
+  <div class="logo-section">
+    <div class="logo-wrap">
+      <div class="luxury-ring"></div>
+      <div class="luxury-ring"></div>
+      <div class="logo-aura"></div>
+      <img class="logo-img" src="photo/velora.png" alt="VELORA"
+           onerror="this.style.display='none';document.querySelector('.logo-fallback').style.display='flex'">
+      <div class="logo-fallback" style="display:none"><img src="photo/velora.png" alt="VELORA" style="width:100%;height:100%;border-radius:50%;object-fit:cover;"></div>
+    </div>
+
+    <h1 class="brand-name">VELORA</h1>
+    <p class="subtitle">Fashion Accessories</p>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="luxury-divider">
+    <div class="divider-line">
+      <div class="divider-dot"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="products-showcase">
+    <div class="product-tag"><span>💍</span> Rings</div>
+    <div class="product-tag"><span>✨</span> Earrings</div>
+    <div class="product-tag"><span>👃</span> Nose-pin</div>
+    <div class="product-tag"><span>👑</span> Ladies Jewelry</div>
+    <div class="product-tag"><span>💎</span> Accessories</div>
+  </div>
+
+  <!-- SOCIAL LINKS -->
+  <div class="socials-wrap">
+
+    <a href="https://www.facebook.com/profile.php?id=61579121558077" target="_blank" rel="noopener" class="social-card card-fb">
+      <div class="card-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </div>
+      <div class="card-info">
+        <div class="card-platform">Follow</div>
+        <div class="card-title">Facebook Page</div>
+        <div class="card-handle">@VELORA Accessories</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a href="https://www.facebook.com/groups/617529691425020" target="_blank" rel="noopener" class="social-card card-fb-group">
+      <div class="card-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#0a66c2"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.111.82-.26.82-.577 0-.286-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.627-5.373-12-12-12"/></svg>
+      </div>
+      <div class="card-info">
+        <div class="card-platform">Join</div>
+        <div class="card-title">Facebook Group</div>
+        <div class="card-handle">VELORA Community</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a href="https://www.instagram.com/_velora_11" target="_blank" rel="noopener" class="social-card card-ig">
+      <div class="card-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="url(#ig-velora)">
+          <defs>
+            <linearGradient id="ig-velora" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f09433"/>
+              <stop offset="30%" stop-color="#e6683c"/>
+              <stop offset="55%" stop-color="#dc2743"/>
+              <stop offset="75%" stop-color="#cc2366"/>
+              <stop offset="100%" stop-color="#bc1888"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="card-platform">Follow</div>
+        <div class="card-title">Instagram</div>
+        <div class="card-handle">@_velora_11</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a href="https://www.tiktok.com/@_velora_11" target="_blank" rel="noopener" class="social-card card-tiktok">
+      <div class="card-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#000000"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.1 1.75 2.9 2.9 0 0 1 2.31-4.64 2.88 2.88 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.01-.01z"/></svg>
+      </div>
+      <div class="card-info">
+        <div class="card-platform">Watch</div>
+        <div class="card-title">TikTok</div>
+        <div class="card-handle">@_velora_11</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-jewelry">
+      <span class="jewelry-item" style="--sway:3.2s;--sway-del:0s">💍</span>
+      <span class="jewelry-item" style="--sway:3.6s;--sway-del:0.4s">✨</span>
+      <span class="jewelry-item" style="--sway:3s;--sway-del:0.8s">💎</span>
+      <span class="jewelry-item" style="--sway:3.4s;--sway-del:0.2s">👑</span>
+      <span class="jewelry-item" style="--sway:3.8s;--sway-del:0.6s">✨</span>
+    </div>
+    <p class="footer-text">VELORA · Timeless Fashion Accessories · Bangladesh</p>
+  </div>
+
+</div>
+
+<script>
+  // Smooth hover parallax on background
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    document.querySelector('.bg-mesh').style.filter = `brightness(${1.02 + y * 0.002}) saturate(${1.08 + x * 0.001})`;
+  });
+</script>
+
+</body>
+</html>
